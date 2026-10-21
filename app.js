@@ -1750,19 +1750,6 @@ const HERO_ADS = [
     secondaryHref: "https://wa.me/5521959039201?text=Olá! Vim pelo site e quero consultar promoções.",
     background: HERO_DEFAULT_BACKGROUND
   },
-  {
-  eyebrow: "Soluções Viapol para sua obra",
-  title: "Impermeabilização com qualidade profissional",
-  text: "Conheça a linha Viapol disponível na Conde de Bonfim e encontre produtos para proteger, vedar e valorizar sua construção.",
-  image: "./assets/banner-viapol-desktop.jpg",
-  imageMobile: "./assets/banner-viapol-mobile.jpg",
-  imageAlt: "Produtos Viapol na Conde de Bonfim",
-  primaryText: "Ver Produtos Viapol",
-  primaryHref: "./catalogo.html?search=Viapol",
-  secondaryText: "Falar no WhatsApp",
-  secondaryHref: "https://wa.me/5521959039201?text=Olá! Quero saber mais sobre os produtos Viapol.",
-  background: HERO_VIAPOL_BACKGROUND
-  }
 ];
 let currentHeroAdIndex = 0;
 let heroAdTimer = null;
