@@ -580,6 +580,18 @@ app.get("/api/products-db", requireInternalApiKey, async (req, res) => {
    LEADS / WHATSAPP
 ========================= */
 
+// Gera número no formato internacional exigido pelo wa.me: 55 + DDD + telefone.
+// Não inventa DDD caso o cadastro tenha apenas o número local.
+function normalizarWhatsAppVendedor(telefone) {
+  let numero = String(telefone || "").replace(/\D/g, "");
+
+  if (numero.length === 10 || numero.length === 11) {
+    numero = `55${numero}`;
+  }
+
+  return /^55\d{10,11}$/.test(numero) ? numero : null;
+}
+
 app.post("/distribuir-lead", (req, res) => {
   try {
     const vendedor = pickNextVendedor();
@@ -591,12 +603,13 @@ app.post("/distribuir-lead", (req, res) => {
       });
     }
 
-    const telefoneVendedor = vendedor.telefone;
+    const telefoneVendedor = normalizarWhatsAppVendedor(vendedor.telefone);
 
     if (!telefoneVendedor) {
+      console.error("Telefone do vendedor inválido:", vendedor.nome || vendedor.id);
       return res.status(500).json({
         success: false,
-        message: "Vendedor sem telefone."
+        message: "Telefone do vendedor inválido. Cadastre DDD e número."
       });
     }
 
@@ -640,7 +653,7 @@ app.post("/distribuir-lead", (req, res) => {
     const enderecoTexto =
       formaRecebimento.includes("Retirada")
         ? "Retirada na loja"
-        : [lead.endereco, lead.complemento, lead.cep ? `"" CEP: ${lead.cep}` : ""]
+        : [lead.endereco, lead.complemento, lead.cep ? `CEP: ${lead.cep}` : ""]
             .filter(Boolean)
             .join(" | ");
 
